@@ -1,3 +1,9 @@
+export function getInitials(name, surname) {
+  const first = (name || '').trim().charAt(0).toUpperCase();
+  const second = (surname || '').trim().charAt(0).toUpperCase();
+  return first + second || '?';
+}
+
 export function formatCurrency(amount) {
   return `Q${Number(amount).toFixed(2)}`;
 }
