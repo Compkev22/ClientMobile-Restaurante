@@ -128,7 +128,7 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: '#f5efe4',
   },
   content: {
     padding: SPACING.lg,
@@ -139,6 +139,8 @@ const styles = StyleSheet.create({
     padding: SPACING.xl,
     marginBottom: SPACING.md,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.border,
     ...SHADOWS.md,
   },
   brand: {
@@ -211,6 +213,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.border,
     ...SHADOWS.sm,
   },
   menuLeft: {

@@ -29,7 +29,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: '#f5efe4',
   },
   content: {
     flex: 1,
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   greeting: {
     fontSize: FONT_SIZE.xxl,
     fontWeight: 'bold',
-    color: COLORS.surface,
+    color: COLORS.text,
     marginBottom: SPACING.xl,
   },
   card: {
@@ -68,6 +68,5 @@ const styles = StyleSheet.create({
   logoutButton: {
     marginHorizontal: SPACING.lg,
     marginBottom: SPACING.xl,
-    borderColor: COLORS.surface,
   },
 });

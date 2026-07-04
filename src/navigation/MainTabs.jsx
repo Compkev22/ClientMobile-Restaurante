@@ -2,6 +2,7 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Feather } from '@expo/vector-icons';
 import HomeScreen from '../features/home/screens/HomeScreen.jsx';
+import BranchesScreen from '../features/branches/screens/BranchesScreen.jsx';
 import ProfileScreen from '../features/profile/screens/ProfileScreen.jsx';
 import { COLORS } from '../shared/constants/theme.js';
 
@@ -23,6 +24,14 @@ export default function MainTabs() {
         options={{
           title: 'Inicio',
           tabBarIcon: ({ color, size }) => <Feather name="home" size={size} color={color} />,
+        }}
+      />
+      <Tab.Screen
+        name="Branches"
+        component={BranchesScreen}
+        options={{
+          title: 'Sucursales',
+          tabBarIcon: ({ color, size }) => <Feather name="map" size={size} color={color} />,
         }}
       />
       <Tab.Screen
