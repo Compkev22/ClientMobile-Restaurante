@@ -31,7 +31,7 @@ export default function DateTimeField({ label, value, onChange, mode = 'date', m
 
       {show && Platform.OS === 'android' && (
         <DateTimePicker
-          value={value || new Date()}
+          value={value || minimumDate || new Date()}
           mode={mode}
           is24Hour
           display="default"
@@ -45,7 +45,7 @@ export default function DateTimeField({ label, value, onChange, mode = 'date', m
           <View style={styles.overlay}>
             <View style={styles.card}>
               <DateTimePicker
-                value={value || new Date()}
+                value={value || minimumDate || new Date()}
                 mode={mode}
                 is24Hour
                 display="spinner"

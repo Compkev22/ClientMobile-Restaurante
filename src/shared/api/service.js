@@ -36,3 +36,10 @@ export const getAdditionalServices = () => client.get('/AS', { params: { limit: 
 export const getEventRequests = () => client.get('/event-requests');
 export const createEventRequest = (data) => client.post('/event-requests', data);
 export const cancelEventRequest = (id) => client.delete(`/event-requests/${id}`);
+
+// ===== RESERVATIONS =====
+export const getReservations = () => client.get('/reservations');
+export const getTableAvailability = (branchId, date, time) =>
+  client.get('/reservations/availability', { params: { branchId, date, time } });
+export const createReservation = (data) => client.post('/reservations', data);
+export const cancelReservation = (id) => client.delete(`/reservations/${id}`);
