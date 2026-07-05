@@ -4,6 +4,7 @@ import { Feather } from '@expo/vector-icons';
 import HomeScreen from '../features/home/screens/HomeScreen.jsx';
 import MenuScreen from '../features/menu/screens/MenuScreen.jsx';
 import BranchesScreen from '../features/branches/screens/BranchesScreen.jsx';
+import CouponsScreen from '../features/coupons/screens/CouponsScreen.jsx';
 import ProfileScreen from '../features/profile/screens/ProfileScreen.jsx';
 import { COLORS } from '../shared/constants/theme.js';
 
@@ -41,6 +42,14 @@ export default function MainTabs() {
         options={{
           title: 'Sucursales',
           tabBarIcon: ({ color, size }) => <Feather name="map" size={size} color={color} />,
+        }}
+      />
+      <Tab.Screen
+        name="Coupons"
+        component={CouponsScreen}
+        options={{
+          title: 'Cupones',
+          tabBarIcon: ({ color, size }) => <Feather name="percent" size={size} color={color} />,
         }}
       />
       <Tab.Screen

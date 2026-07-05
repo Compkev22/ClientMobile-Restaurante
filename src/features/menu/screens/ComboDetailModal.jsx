@@ -4,7 +4,7 @@ import { Feather } from '@expo/vector-icons';
 import { COLORS, SPACING, FONT_SIZE, SHADOWS } from '../../../shared/constants/theme.js';
 import { LoadingSpinner } from '../../../shared/components/common/Common.jsx';
 import Button from '../../../shared/components/common/Button.jsx';
-import { getComboById } from '../../../shared/api/menuApi.js';
+import { getComboById } from '../../../shared/api/service.js';
 
 export default function ComboDetailModal({ visible, onClose, comboId }) {
   const [combo, setCombo] = useState(null);

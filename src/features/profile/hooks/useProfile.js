@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import authClient from '../../../shared/api/authClient.js';
-import client from '../../../shared/api/client.js';
+import { getMyProfile, updateMyProfile, deleteMyProfile } from '../../../shared/api/service.js';
 
 export default function useProfile() {
   const [loading, setLoading] = useState(false);
@@ -10,7 +10,7 @@ export default function useProfile() {
     setLoading(true);
     setError(null);
     try {
-      const { data } = await client.get('/users/profile');
+      const { data } = await getMyProfile();
       return data.user;
     } catch (err) {
       const msg = err.response?.data?.message || 'Error al obtener el perfil';
@@ -25,7 +25,7 @@ export default function useProfile() {
     setLoading(true);
     setError(null);
     try {
-      const { data } = await client.put(`/users/${id}`, updates);
+      const { data } = await updateMyProfile(id, updates);
       return data;
     } catch (err) {
       const msg = err.response?.data?.message || 'Error al actualizar el perfil';
@@ -68,7 +68,7 @@ export default function useProfile() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       });
 
-      await client.delete('/users/me');
+      await deleteMyProfile();
 
       return data;
     } catch (err) {

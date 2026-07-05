@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getCombos, getProducts } from '../../../shared/api/menuApi.js';
+import { getCombos, getProducts } from '../../../shared/api/service.js';
 import { useBranchStore } from '../../../shared/store/branchStore.js';
 
 export default function useMenu() {
