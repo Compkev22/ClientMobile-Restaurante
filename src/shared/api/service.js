@@ -28,3 +28,11 @@ export const getComboById = (id) => client.get(`/combos/${id}`);
 // ===== COUPONS =====
 export const getCoupons = () => client.get('/coupons');
 export const getCouponByCode = (code) => client.get(`/coupons/code/${code}`);
+
+// ===== ADDITIONAL SERVICES =====
+export const getAdditionalServices = () => client.get('/AS', { params: { limit: 50 } });
+
+// ===== EVENTS (solicitudes) =====
+export const getEventRequests = () => client.get('/event-requests');
+export const createEventRequest = (data) => client.post('/event-requests', data);
+export const cancelEventRequest = (id) => client.delete(`/event-requests/${id}`);

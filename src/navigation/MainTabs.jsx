@@ -5,6 +5,7 @@ import HomeScreen from '../features/home/screens/HomeScreen.jsx';
 import MenuScreen from '../features/menu/screens/MenuScreen.jsx';
 import BranchesScreen from '../features/branches/screens/BranchesScreen.jsx';
 import CouponsScreen from '../features/coupons/screens/CouponsScreen.jsx';
+import EventsScreen from '../features/events/screens/EventsScreen.jsx';
 import ProfileScreen from '../features/profile/screens/ProfileScreen.jsx';
 import { COLORS } from '../shared/constants/theme.js';
 
@@ -50,6 +51,14 @@ export default function MainTabs() {
         options={{
           title: 'Cupones',
           tabBarIcon: ({ color, size }) => <Feather name="percent" size={size} color={color} />,
+        }}
+      />
+      <Tab.Screen
+        name="Events"
+        component={EventsScreen}
+        options={{
+          title: 'Eventos',
+          tabBarIcon: ({ color, size }) => <Feather name="calendar" size={size} color={color} />,
         }}
       />
       <Tab.Screen
