@@ -12,6 +12,10 @@ import CheckoutPaymentScreen from '../features/cart/screens/CheckoutPaymentScree
 import CheckoutBillingScreen from '../features/cart/screens/CheckoutBillingScreen.jsx';
 import OrdersScreen from '../features/orders/screens/OrdersScreen.jsx';
 import OrderDetailScreen from '../features/orders/screens/OrderDetailScreen.jsx';
+import CouponsScreen from '../features/coupons/screens/CouponsScreen.jsx';
+import EventsScreen from '../features/events/screens/EventsScreen.jsx';
+import ReservationsScreen from '../features/reservations/screens/ReservationsScreen.jsx';
+import ReviewsScreen from '../features/reviews/screens/ReviewsScreen.jsx';
 import { COLORS } from '../shared/constants/theme.js';
 
 const Stack = createNativeStackNavigator();
@@ -35,6 +39,10 @@ export default function AppNavigator() {
             <Stack.Screen name="CheckoutBilling" component={CheckoutBillingScreen} options={{ title: 'Facturación' }} />
             <Stack.Screen name="Orders" component={OrdersScreen} options={{ title: 'Mis pedidos' }} />
             <Stack.Screen name="OrderDetail" component={OrderDetailScreen} options={{ title: 'Detalle del pedido' }} />
+            <Stack.Screen name="Coupons" component={CouponsScreen} options={{ title: 'Cupones' }} />
+            <Stack.Screen name="Events" component={EventsScreen} options={{ title: 'Eventos' }} />
+            <Stack.Screen name="Reservations" component={ReservationsScreen} options={{ title: 'Reservas' }} />
+            <Stack.Screen name="Reviews" component={ReviewsScreen} options={{ title: 'Reseñas' }} />
           </Stack.Group>
         ) : (
           <Stack.Group>

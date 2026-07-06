@@ -50,3 +50,12 @@ export const getMyOrderRequests = () => client.get('/orderRequests/mine');
 export const cancelOrderRequest = (id) => client.put(`/orderRequests/cancel/${id}`);
 export const getOrderById = (id) => client.get(`/orders/${id}`);
 export const sendInvoice = (orderId, email) => client.post(`/billings/send-invoice/${orderId}`, { email });
+
+// ===== REVIEWS =====
+export const createReview = (data) => client.post('/reviews', data);
+export const getMyReviews = () => client.get('/reviews/mine');
+export const updateReview = (id, data) => client.put(`/reviews/${id}`, data);
+export const toggleReviewStatus = (id) => client.patch(`/reviews/${id}/status`);
+
+// ===== HOME (menú destacado) =====
+export const getMenu = (branchId) => client.get(`/menu${branchId ? `?branchId=${branchId}` : ''}`);
