@@ -1,20 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Modal, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, Image } from 'react-native';
+import { View, Text, Modal, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, Image, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { COLORS, SPACING, FONT_SIZE, SHADOWS } from '../../../shared/constants/theme.js';
 import { LoadingSpinner } from '../../../shared/components/common/Common.jsx';
 import Button from '../../../shared/components/common/Button.jsx';
+import QuantityStepper from '../../../shared/components/common/QuantityStepper.jsx';
 import { getComboById } from '../../../shared/api/service.js';
+import { useCartStore } from '../../../shared/store/cartStore.js';
+import { useBranchStore } from '../../../shared/store/branchStore.js';
 
 export default function ComboDetailModal({ visible, onClose, comboId }) {
   const [combo, setCombo] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [quantity, setQuantity] = useState(1);
+  const addItem = useCartStore((s) => s.addItem);
+  const selectedBranch = useBranchStore((s) => s.selectedBranch);
 
   useEffect(() => {
     if (visible && comboId) {
       setLoading(true);
       setError(null);
+      setQuantity(1);
       getComboById(comboId)
         .then(({ data }) => setCombo(data.data))
         .catch(() => setError('Error al cargar el combo'))
@@ -26,6 +33,22 @@ export default function ComboDetailModal({ visible, onClose, comboId }) {
 
   const hasDiscount = combo && combo.ComboDiscount > 0;
   const imageUrl = combo?.image?.url?.startsWith('http') ? combo.image.url : null;
+
+  const handleAddToCart = () => {
+    if (!selectedBranch) {
+      Alert.alert('Selecciona una sucursal', 'Primero elige una sucursal en la pestaña Sucursales.');
+      return;
+    }
+    addItem({
+      _id: combo._id,
+      type: 'Combo',
+      name: combo.ComboName,
+      price: combo.ComboPrice,
+      quantity,
+    }, selectedBranch._id);
+    Alert.alert('Agregado', `${combo.ComboName} x${quantity} agregado al carrito`);
+    onClose();
+  };
 
   return (
     <Modal visible={visible} animationType="slide" transparent>
@@ -88,6 +111,13 @@ export default function ComboDetailModal({ visible, onClose, comboId }) {
                     </View>
                   )}
 
+                  <QuantityStepper value={quantity} onChange={setQuantity} min={1} max={20} />
+                  <Button
+                    title={`Agregar · Q${(combo.ComboPrice * quantity).toFixed(2)}`}
+                    onPress={handleAddToCart}
+                    disabled={combo.status !== 'Disponible' || !selectedBranch}
+                    style={{ marginTop: SPACING.md, marginBottom: SPACING.sm }}
+                  />
                   <Button title="Cerrar" variant="secondary" onPress={onClose} />
                 </>
               ) : null}

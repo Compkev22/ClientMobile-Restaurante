@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { COLORS, SPACING, FONT_SIZE, SHADOWS } from '../../../shared/constants/theme.js';
+import { useCartStore } from '../../../shared/store/cartStore.js';
+import { useBranchStore } from '../../../shared/store/branchStore.js';
 
 export default function MenuItemCard({ item, onPress }) {
   const isProduct = item.type === 'Individual';
@@ -11,6 +13,20 @@ export default function MenuItemCard({ item, onPress }) {
 
   const isAvailable = isProduct ? item.estado === 'Disponible' : item.status === 'Disponible';
   const hasDiscount = !isProduct && item.ComboDiscount > 0;
+
+  const addItem = useCartStore((s) => s.addItem);
+  const selectedBranch = useBranchStore((s) => s.selectedBranch);
+
+  const handleQuickAdd = () => {
+    if (!selectedBranch) return;
+    addItem({
+      _id: item._id,
+      type: item.type,
+      name: isProduct ? item.nombre : item.ComboName,
+      price: isProduct ? item.precio : item.ComboPrice,
+      quantity: 1,
+    }, selectedBranch._id);
+  };
 
   return (
     <TouchableOpacity style={[styles.card, !isAvailable && styles.cardUnavailable]} onPress={onPress} activeOpacity={0.7}>
@@ -42,7 +58,13 @@ export default function MenuItemCard({ item, onPress }) {
             )}
           </View>
         </View>
-        <Feather name="chevron-right" size={18} color={COLORS.textLight} />
+        {isAvailable ? (
+          <TouchableOpacity style={styles.addButton} onPress={handleQuickAdd}>
+            <Feather name="plus" size={18} color="#fff" />
+          </TouchableOpacity>
+        ) : (
+          <Feather name="chevron-right" size={18} color={COLORS.textLight} />
+        )}
       </View>
     </TouchableOpacity>
   );
@@ -135,5 +157,13 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.xs,
     fontWeight: '600',
     color: '#fff',
+  },
+  addButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

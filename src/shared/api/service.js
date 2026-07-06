@@ -43,3 +43,10 @@ export const getTableAvailability = (branchId, date, time) =>
   client.get('/reservations/availability', { params: { branchId, date, time } });
 export const createReservation = (data) => client.post('/reservations', data);
 export const cancelReservation = (id) => client.delete(`/reservations/${id}`);
+
+// ===== ORDERS (pedidos) =====
+export const createOrderRequest = (data) => client.post('/orderRequests', data);
+export const getMyOrderRequests = () => client.get('/orderRequests/mine');
+export const cancelOrderRequest = (id) => client.put(`/orderRequests/cancel/${id}`);
+export const getOrderById = (id) => client.get(`/orders/${id}`);
+export const sendInvoice = (orderId, email) => client.post(`/billings/send-invoice/${orderId}`, { email });

@@ -1,18 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useLayoutEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 import { COLORS, SPACING, FONT_SIZE, SHADOWS } from '../../../shared/constants/theme.js';
 import Input from '../../../shared/components/common/Input.jsx';
 import { LoadingSpinner } from '../../../shared/components/common/Common.jsx';
+import { useCartStore } from '../../../shared/store/cartStore.js';
 import useMenu from '../hooks/useMenu.js';
 import MenuItemCard from '../components/MenuItemCard.jsx';
 import ProductDetailModal from './ProductDetailModal.jsx';
 import ComboDetailModal from './ComboDetailModal.jsx';
 
 export default function MenuScreen() {
+  const navigation = useNavigation();
   const { items, loading, error, category, setCategory, categories, search, setSearch, selectedBranch } = useMenu();
   const [detailItem, setDetailItem] = useState(null);
   const [comboId, setComboId] = useState(null);
+  const cartItems = useCartStore((s) => s.items);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <TouchableOpacity style={styles.cartButton} onPress={() => navigation.navigate('Cart')}>
+          <Feather name="shopping-cart" size={20} color="#fff" />
+          {cartItems.length > 0 && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{cartItems.length}</Text>
+            </View>
+          )}
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation, cartItems.length]);
 
   const onPressItem = (item) => {
     if (item.type === 'Individual') {
@@ -80,6 +99,25 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: SPACING.lg,
+  },
+  cartButton: {
+    marginRight: SPACING.md,
+  },
+  badge: {
+    position: 'absolute',
+    top: -6,
+    right: -8,
+    backgroundColor: COLORS.error,
+    borderRadius: 10,
+    width: 18,
+    height: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: {
+    fontSize: 10,
+    fontWeight: 'bold',
+    color: '#fff',
   },
   banner: {
     flexDirection: 'row',

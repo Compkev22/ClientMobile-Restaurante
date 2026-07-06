@@ -1,13 +1,40 @@
-import React from 'react';
-import { View, Text, Modal, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, Image } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Modal, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, Image, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { COLORS, SPACING, FONT_SIZE, SHADOWS } from '../../../shared/constants/theme.js';
 import Button from '../../../shared/components/common/Button.jsx';
+import QuantityStepper from '../../../shared/components/common/QuantityStepper.jsx';
+import { useCartStore } from '../../../shared/store/cartStore.js';
+import { useBranchStore } from '../../../shared/store/branchStore.js';
 
 export default function ProductDetailModal({ visible, onClose, product }) {
+  const [quantity, setQuantity] = useState(1);
+  const addItem = useCartStore((s) => s.addItem);
+  const selectedBranch = useBranchStore((s) => s.selectedBranch);
+
+  useEffect(() => {
+    if (product?._id) setQuantity(1);
+  }, [product?._id]);
+
   if (!product) return null;
 
   const imageUrl = product.imagen_url?.startsWith('http') ? product.imagen_url : null;
+
+  const handleAddToCart = () => {
+    if (!selectedBranch) {
+      Alert.alert('Selecciona una sucursal', 'Primero elige una sucursal en la pestaña Sucursales.');
+      return;
+    }
+    addItem({
+      _id: product._id,
+      type: 'Individual',
+      name: product.nombre,
+      price: product.precio,
+      quantity,
+    }, selectedBranch._id);
+    Alert.alert('Agregado', `${product.nombre} x${quantity} agregado al carrito`);
+    onClose();
+  };
 
   return (
     <Modal visible={visible} animationType="slide" transparent>
@@ -58,6 +85,13 @@ export default function ProductDetailModal({ visible, onClose, product }) {
                 <Text style={styles.value}>{product.estado}</Text>
               </View>
 
+              <QuantityStepper value={quantity} onChange={setQuantity} min={1} max={20} />
+              <Button
+                title={`Agregar · Q${(product.precio * quantity).toFixed(2)}`}
+                onPress={handleAddToCart}
+                disabled={product.estado !== 'Disponible' || !selectedBranch}
+                style={{ marginTop: SPACING.md, marginBottom: SPACING.sm }}
+              />
               <Button title="Cerrar" variant="secondary" onPress={onClose} />
             </View>
           </ScrollView>

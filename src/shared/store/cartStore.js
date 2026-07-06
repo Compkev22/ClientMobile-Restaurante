@@ -10,7 +10,30 @@ export const useCartStore = create((set, get) => ({
       set({ items: [item], branchId });
       return;
     }
+    const existingIndex = state.items.findIndex(
+      (i) => i._id === item._id && i.type === item.type
+    );
+    if (existingIndex >= 0) {
+      const items = [...state.items];
+      items[existingIndex] = {
+        ...items[existingIndex],
+        quantity: (items[existingIndex].quantity || 1) + (item.quantity || 1),
+      };
+      set({ items, branchId });
+      return;
+    }
     set({ items: [...state.items, item], branchId });
+  },
+
+  updateQuantity: (index, quantity) => {
+    const items = [...get().items];
+    if (!items[index]) return;
+    if (quantity <= 0) {
+      get().removeItem(index);
+      return;
+    }
+    items[index] = { ...items[index], quantity };
+    set({ items });
   },
 
   removeItem: (index) => {
