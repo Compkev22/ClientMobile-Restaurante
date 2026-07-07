@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { COLORS, SPACING, FONT_SIZE, SHADOWS } from '../../../shared/constants/theme.js';
@@ -6,13 +6,23 @@ import Input from '../../../shared/components/common/Input.jsx';
 import Button from '../../../shared/components/common/Button.jsx';
 import MapPicker from '../../../shared/components/common/MapPicker.jsx';
 import { useBranchStore } from '../../../shared/store/branchStore.js';
+import { getMyProfile } from '../../../shared/api/service.js';
 
 export default function CheckoutTypeScreen({ navigation }) {
   const [orderType, setOrderType] = useState('');
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [deliveryLat, setDeliveryLat] = useState(null);
   const [deliveryLng, setDeliveryLng] = useState(null);
+  const [savedAddresses, setSavedAddresses] = useState([]);
   const selectedBranch = useBranchStore((s) => s.selectedBranch);
+
+  useEffect(() => {
+    if (orderType === 'DELIVERY' && savedAddresses.length === 0) {
+      getMyProfile()
+        .then(({ data }) => setSavedAddresses(data.user?.addresses || []))
+        .catch(() => {});
+    }
+  }, [orderType]);
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -41,6 +51,21 @@ export default function CheckoutTypeScreen({ navigation }) {
 
       {orderType === 'DELIVERY' && (
         <>
+          {savedAddresses.length > 0 && (
+            <View style={styles.chipsRow}>
+              {savedAddresses.map((addr) => (
+                <TouchableOpacity
+                  key={addr.addressId}
+                  style={[styles.chip, deliveryAddress === addr.address && styles.chipActive]}
+                  onPress={() => setDeliveryAddress(addr.address)}
+                >
+                  <Text style={[styles.chipText, deliveryAddress === addr.address && styles.chipTextActive]}>
+                    {addr.label}{addr.isDefault ? ' ★' : ''}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          )}
           <Input
             label="Dirección de entrega"
             placeholder="Dirección completa"
@@ -79,4 +104,12 @@ const styles = StyleSheet.create({
   typeTitle: { fontSize: FONT_SIZE.lg, fontWeight: 'bold', color: COLORS.text },
   typeDesc: { fontSize: FONT_SIZE.sm, color: COLORS.textLight },
   typeTextActive: { color: '#fff' },
+  chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.sm, marginBottom: SPACING.md },
+  chip: {
+    paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, borderRadius: 12,
+    backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border,
+  },
+  chipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
+  chipText: { fontSize: FONT_SIZE.sm, fontWeight: '600', color: COLORS.text },
+  chipTextActive: { color: '#fff' },
 });
